@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<ClassDiagram name="cocktaill">
+<ClassDiagram name="CocktaillConsole">
   <ClassDiagramComponents>
-    <Class name="Blender" package="cocktaill" visibility="public" xPosition="20.0" yPosition="20.0">
+    <Class name="Blender" package="CocktaillConsole" visibility="public" xPosition="1454.0" yPosition="59.0">
       <Fields>
         <Field name="blenderCapacity" type="double" visibility="private"/>
         <Field name="ingredients" type="ArrayList&lt;Ingredient&gt;" visibility="public"/>
+        <Field name="logger" type="FileLogger" visibility="package"/>
         <Field name="editVolume" type="double" visibility="package"/>
         <Field name="editTaste" type="int" visibility="package"/>
       </Fields>
       <Constructors>
-        <Constructor visibility="public"/>
         <Constructor visibility="public">
           <Argument type="double" name="blenderCapacity"/>
+          <Argument type="FileLogger" name="logger"/>
         </Constructor>
       </Constructors>
       <Methods>
@@ -28,6 +29,10 @@
         <Method name="setEditTaste" returnType="void" visibility="public">
           <Argument type="int" name="editTaste"/>
         </Method>
+        <Method name="getBlenderCapacity" returnType="double" visibility="public"/>
+        <Method name="setBlenderCapacity" returnType="void" visibility="public">
+          <Argument type="double" name="blenderCapacity"/>
+        </Method>
         <Method name="cleanBlender" returnType="void" visibility="public">
           <Argument type="Cocktail" name="cocktail"/>
           <Argument type="Blender" name="blender"/>
@@ -36,25 +41,22 @@
           <Argument type="Ingredient" name="ingredient"/>
         </Method>
         <Method name="mix" returnType="Cocktail" visibility="public"/>
+        <Method name="getIngredientsInfo" returnType="String" visibility="private"/>
         <Method name="getTotalColor" returnType="Color" visibility="public"/>
-        <Method name="getBlenderCapacity" returnType="double" visibility="public"/>
-        <Method name="setBlenderCapacity" returnType="void" visibility="public">
-          <Argument type="double" name="blenderCapacity"/>
-        </Method>
         <Method name="getTotalCalories" returnType="double" visibility="public"/>
         <Method name="getTotalTaste" returnType="int" visibility="public"/>
         <Method name="getCocktailVolume" returnType="double" visibility="public"/>
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="blenderIsEmptyException" package="cocktaill" visibility="public" xPosition="320.0" yPosition="20.0">
+    <Class name="BlenderIsEmptyException" package="CocktaillConsole" visibility="public" xPosition="665.0" yPosition="673.0">
       <Fields/>
       <Constructors/>
       <Methods>
         <Method name="getMessage" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="BlenderOverflowException" package="cocktaill" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Class name="BlenderOverflowException" package="CocktaillConsole" visibility="public" xPosition="1116.0" yPosition="165.0">
       <Fields/>
       <Constructors/>
       <Methods>
@@ -63,7 +65,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Cocktail" package="cocktaill" visibility="public" xPosition="920.0" yPosition="20.0">
+    <Class name="Cocktail" package="CocktaillConsole" visibility="public" xPosition="914.0" yPosition="325.0">
       <Fields>
         <Field name="finalColor" type="Color" visibility="private"/>
         <Field name="totalCalories" type="double" visibility="private"/>
@@ -100,21 +102,36 @@
           <Argument type="Color" name="color"/>
         </Method>
         <Method name="getInfo" returnType="String" visibility="public"/>
+        <Method name="getInfoGUI" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Cup" package="cocktaill" visibility="public" xPosition="1220.0" yPosition="20.0">
+    <Class name="Cup" package="CocktaillConsole" visibility="public" xPosition="770.0" yPosition="825.0">
       <Fields>
         <Field name="cupSize" type="double" visibility="private"/>
         <Field name="caloriesInOneCup" type="double" visibility="private"/>
         <Field name="volume" type="double" visibility="private"/>
+        <Field name="logger" type="FileLogger" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public">
           <Argument type="double" name="cupSize"/>
           <Argument type="double" name="caloriesInOneCup"/>
+          <Argument type="FileLogger" name="logger"/>
         </Constructor>
       </Constructors>
       <Methods>
+        <Method name="getCupSize" returnType="double" visibility="public"/>
+        <Method name="getCaloriesInOneCup" returnType="double" visibility="public"/>
+        <Method name="getVolume" returnType="double" visibility="public"/>
+        <Method name="setCupSize" returnType="void" visibility="public">
+          <Argument type="double" name="cupSize"/>
+        </Method>
+        <Method name="setCaloriesInOneCup" returnType="void" visibility="public">
+          <Argument type="double" name="caloriesInOneCup"/>
+        </Method>
+        <Method name="setVolume" returnType="void" visibility="public">
+          <Argument type="double" name="volume"/>
+        </Method>
         <Method name="pourCocktail" returnType="String" visibility="public">
           <Argument type="Cocktail" name="cocktail"/>
           <Argument type="Blender" name="blender"/>
@@ -122,7 +139,23 @@
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Fruit" package="cocktaill" visibility="public" xPosition="1520.0" yPosition="20.0">
+    <Class name="FileLogger" package="CocktaillConsole" visibility="public" xPosition="1378.0" yPosition="789.0">
+      <Fields>
+        <Field name="logFilePath" type="String" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="logFilePath"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="log" returnType="void" visibility="public">
+          <Argument type="String" name="message"/>
+        </Method>
+        <Method name="clearLog" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Fruit" package="CocktaillConsole" visibility="public" xPosition="2234.0" yPosition="616.0">
       <Fields>
         <Field name="color" type="Color" visibility="private"/>
       </Fields>
@@ -139,13 +172,10 @@
       </Constructors>
       <Methods>
         <Method name="getColor" returnType="Color" visibility="public"/>
-        <Method name="colorToString" returnType="String" visibility="public">
-          <Argument type="Color" name="color"/>
-        </Method>
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Ingredient" package="cocktaill" visibility="public" isAbstract="true" xPosition="1820.0" yPosition="20.0">
+    <Class name="Ingredient" package="CocktaillConsole" visibility="public" isAbstract="true" xPosition="1947.0" yPosition="193.0">
       <Fields>
         <Field name="name" type="String" visibility="private"/>
         <Field name="calorie" type="double" visibility="private"/>
@@ -174,7 +204,7 @@
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Liquid" package="cocktaill" visibility="public" xPosition="2120.0" yPosition="20.0">
+    <Class name="Liquid" package="CocktaillConsole" visibility="public" xPosition="1614.0" yPosition="789.0">
       <Fields>
         <Field name="color" type="Color" visibility="private"/>
       </Fields>
@@ -191,22 +221,23 @@
       </Constructors>
       <Methods>
         <Method name="getColor" returnType="Color" visibility="public"/>
-        <Method name="colorToString" returnType="String" visibility="private">
-          <Argument type="Color" name="color"/>
-        </Method>
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Main" package="cocktaill" visibility="public" xPosition="20.0" yPosition="420.0">
-      <Fields/>
+    <Class name="Main" package="CocktaillConsole" visibility="public" xPosition="1681.0" yPosition="549.0">
+      <Fields>
+        <Field name="ingredients" type="Ingredient[]" visibility="private" isStatic="true"/>
+      </Fields>
       <Constructors/>
       <Methods>
+        <Method name="initializeIngredients" returnType="void" visibility="public" isStatic="true"/>
+        <Method name="getArray" returnType="Ingredient[]" visibility="public" isStatic="true"/>
         <Method name="main" returnType="void" visibility="public" isStatic="true">
           <Argument type="String[]" name="args"/>
         </Method>
       </Methods>
     </Class>
-    <Class name="Sugar" package="cocktaill" visibility="public" xPosition="320.0" yPosition="420.0">
+    <Class name="Sugar" package="CocktaillConsole" visibility="public" xPosition="1999.0" yPosition="789.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -222,15 +253,26 @@
         <Method name="getInfo" returnType="String" visibility="public"/>
       </Methods>
     </Class>
+    <Interface name="Logger" package="CocktaillConsole" visibility="public" xPosition="1248.0" yPosition="1001.0">
+      <Methods>
+        <Method name="log" returnType="void" visibility="package">
+          <Argument type="String" name="message"/>
+        </Method>
+      </Methods>
+    </Interface>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <IsRelation name="is" source="cocktaill.Sugar" target="cocktaill.Ingredient"/>
-    <IsRelation name="is" source="cocktaill.Liquid" target="cocktaill.Ingredient"/>
-    <HasRelation name="ingredients" source="cocktaill.Blender" target="cocktaill.Ingredient" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="ArrayList&lt;Ingredient&gt;"/>
-    <UseRelation source="cocktaill.Blender" target="cocktaill.Ingredient" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="cocktaill.Blender" target="cocktaill.Cocktail" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="cocktaill.BlenderOverflowException" target="cocktaill.Blender" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <IsRelation name="is" source="cocktaill.Fruit" target="cocktaill.Ingredient"/>
-    <UseRelation source="cocktaill.Cup" target="cocktaill.Cocktail" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="CocktaillConsole.Cup" target="CocktaillConsole.Cocktail" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="CocktaillConsole.Blender" target="CocktaillConsole.Ingredient" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="CocktaillConsole.Blender" target="CocktaillConsole.Cocktail" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="CocktaillConsole.BlenderOverflowException" target="CocktaillConsole.Blender" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <IsRelation name="is" source="CocktaillConsole.Fruit" target="CocktaillConsole.Ingredient"/>
+    <HasRelation name="logger" source="CocktaillConsole.Cup" target="CocktaillConsole.FileLogger" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="ingredients" source="CocktaillConsole.Blender" target="CocktaillConsole.Ingredient" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="ArrayList&lt;Ingredient&gt;"/>
+    <IsRelation name="is" source="CocktaillConsole.Liquid" target="CocktaillConsole.Ingredient"/>
+    <IsRelation name="is" source="CocktaillConsole.Sugar" target="CocktaillConsole.Ingredient"/>
+    <HasRelation name="logger" source="CocktaillConsole.Blender" target="CocktaillConsole.FileLogger" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="CocktaillConsole.Main" target="CocktaillConsole.Ingredient" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="CocktaillConsole.FileLogger" target="CocktaillConsole.Logger"/>
   </ClassDiagramRelations>
 </ClassDiagram>
